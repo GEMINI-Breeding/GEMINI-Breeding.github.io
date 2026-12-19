@@ -45,6 +45,12 @@ Starts the same steps on every date of the pipeline and skips dates where a step
 
 Under **Image source**, set the order in which each date's plot images are tried. The table at the bottom shows each date's progress.
 
+The queue is saved with the runs, not in the window:
+
+- **It carries on after the app is closed.** Open the app again, or ask the agent, and each step starts when the one before it has finished.
+- **It is shared with the agent.** A batch the agent queued shows here as *Queued by the agent*; one you started, the agent carries on (*"keep the Davis dates going"*).
+- **Nothing starts twice.** Each step is claimed before it starts, whichever side starts it.
+
 ![Run across dates](img/workspaces/w-across-dates.webp)
 
 ## A run

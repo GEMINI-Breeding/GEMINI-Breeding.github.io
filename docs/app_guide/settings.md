@@ -24,7 +24,7 @@ Where the processing runs: this computer, or a cluster. Each kind of job has its
 - genome-wide association;
 - the agent's language model.
 
-A worker starts when a job needs it and stops after a while with no jobs. For each worker you can see whether it is running, start or stop it, and choose where it runs (*Run on*).
+A worker starts when a job needs it and stops after a while with no jobs. Two workers gain most from a graphics card: the orthomosaic worker (Standard quality and above run about twice as fast) and the models worker (the crop classifier's image features about 15-20 times faster). For each worker you can see whether it is running, start or stop it, and choose where it runs (*Run on*).
 
 On a cluster, **Share this session with my group** lets members of your group join the same session: they start their own workers on their own allocation and work on the same data.
 

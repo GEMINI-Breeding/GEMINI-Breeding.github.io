@@ -63,8 +63,10 @@ Each date's orthomosaic with its plots coloured by a trait.
 ![Analyze → Map](img/analyze/an-map.webp)
 
 1. **Date.**
-2. **Colour plots by a trait** (a heatmap), or show outlines only.
+2. **Colour plots by a trait** (a heatmap), or show outlines only. For a count, pick the model whose count is shown.
 3. **The orthomosaic under the plots**, with the opacity of each layer.
+4. **Compass.** The map turns the field to fill the view when that shows it larger; the compass shows where north is, and a click switches between north up and the turned view.
+5. **Legend**: the trait's name, unit and colour scale.
 
 Click a plot for its traits and image.
 

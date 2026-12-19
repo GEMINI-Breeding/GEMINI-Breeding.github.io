@@ -52,5 +52,59 @@ When no model counts what you need, or counts it badly in your conditions, label
 
 Labelled images are kept as a **set**, one set per kind of object, shared across dates. **Train** fits a model on the set. Include labelled images from several dates, so the model sees different light and growth stages. When training finishes, the new model appears in the model list for every run.
 
+## Check a model on your plots
+
+Before trusting a model's counts, check it against a few plots you have looked at yourself. **Training → Validate** does this for every model and every kind of object in an experiment.
+
+![Training → Validate](img/inference/i-validate.webp)
+
+1. **Experiment.**
+2. **Each model's report card**, one row per kind of object (flower, pod…): on how many dates it was checked, how many of your objects it **found**, how many of its boxes were **false**, and the recommended route (see below).
+3. **The next plot to validate.**
+4. **One column per date.** Each cell says how many plots are validated on that date: **Prepare** makes a sample of plots with the model's boxes, **Validate** opens the next plot. In a plot, keep or reject each box, draw the ones the model missed, then **Plot validated**. Some dates are set aside as a **test set**: their plots are never trained on, so they can check any model fairly.
+5. **The model and the label set** for each object.
+
+Below the table are three tabs: the *Classifier loop*, *Compare models* and *How validating works*.
+
+Each model gets a **report card** from the validated plots: how many of your objects it found, how many of its boxes were wrong, and whether its counts rank the test-set plots the way your counts do, date by date. The table recommends a route:
+
+| Route | When |
+|---|---|
+| **Use as is** | it finds most objects and agrees with your plots |
+| **Add a crop classifier** | it finds the objects but also boxes look-alikes, or disagrees on some dates |
+| **Replace** | it finds under a tenth of the objects |
+
+**Compare models** opens each object's comparison: every model's count error on the validated plots it never trained on, the best threshold, and the error date by date.
+
+![Compare models](img/inference/i-health.webp)
+
+## Classifier loop
+
+When the report card says *Add a crop classifier*, the model's boxes are kept as candidates and a small classifier decides which of them count. You answer yes or no on single boxes, never draw.
+
+![The classifier loop](img/inference/i-loop.webp)
+
+1. **The tabs** below the validation table.
+2. **Pick the object.** The one the report card sends to a classifier is marked *recommended*.
+3. **Start from** your validated plots or from scratch, and the **goal**: filled in with the fewest answers that can settle (15 on each date and 100 in all, in whole pages). Type over it if you like. The first time, **Prepare all dates** reads every candidate box on every plot and date once (a few minutes per date on a graphics card).
+4. **Next page**, or **Save as model** once it has settled.
+5. **Next:** always says what to do.
+6. **Settled or not yet**, and what is still missing.
+7. **Per date**: the mean index per plot (or counts, where calibrated), the answers on that date, and the check against held-out plots, with *accept unchecked*.
+
+Below it, a page of 25 tiles: the boxes the classifier is least sure about, from all dates. Each shows its current guess: green ✓ is the object, red ✕ is not. Click the wrong ones, then **Confirm page**; the classifier is fitted again.
+
+![A page of tiles](img/inference/i-loop-tiles.webp)
+
+The loop is done when three things hold:
+
+- the plot ranking no longer changes from one page to the next;
+- every date has enough answers;
+- on every date, the ranking agrees with that date's test-set plots (Spearman 0.5 or more on at least 3 plots), or you tick **accept unchecked** for that date. Saved results record which dates were checked and which were accepted unchecked.
+
+**What it gives.** Each plot gets an **index**: the sum of the classifier's yes-probabilities over its boxes. It ranks plots within a date. On a date with test-set plots, a factor fitted to their hand counts turns the index into **counts**, shown with their typical error (± per plot). Other dates stay a relative index.
+
+In our cowpea flower test, 400 answers (13 minutes) ranked held-out plots as well as a classifier trained on 53 fully validated plots, and fixed late-season dates where the detector alone failed.
+
 !!! tip "Compare plots within a date"
-    Counts from images depend on the light: sunny dates often count fewer flowers than overcast ones. Compare plots within one date, and look at trends across dates with that in mind.
+    Counts from images depend on the light and the growth stage: sunny dates often count fewer flowers than overcast ones. Compare plots within one date, and compare dates only where test-set plots calibrate them.
