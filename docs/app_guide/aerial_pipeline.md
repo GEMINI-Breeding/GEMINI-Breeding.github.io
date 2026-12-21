@@ -72,7 +72,17 @@ Pick a quality when building:
 | **High Quality** | Final maps (2 cm/px). |
 | **Ultra** | The finest maps (1 cm/px). Very slow and memory-hungry. |
 | **Detailed map** | A 1 cm/px map for plant counts and plot images, with light 3D. Fits where Ultra runs out of memory. |
+| **Plant height** | Canopy height: a dense point cloud and a 2 cm elevation model, with a 2 cm map. Needs some bare soil in or near each plot. |
 | **Custom** | Your own OpenDroneMap options. |
+
+How long a build takes, measured on one cowpea flight of 1,031 images:
+
+| Quality | 4 CPU, 16 GB | 8 CPU, 32-40 GB | 8 CPU + GPU | 16 CPU, 64 GB |
+|---|---|---|---|---|
+| Quick | 25 min | 17 min | 17 min | 15 min |
+| Standard | | 101 min | 51 min | |
+
+A graphics card halves the time of the qualities that build a dense point cloud (Standard and above) and does not help Quick. Standard on a flight this size needs about 40 GB of memory.
 
 The viewer (the eye icon) shows the map. It downloads as a GeoTIFF, or as a Cloud-Optimized GeoTIFF (COG) for GIS software.
 
@@ -109,6 +119,19 @@ One image per plot, for the plot viewer and for inference. Trait extraction does
 - **Orthomosaic**: each plot is cut out of the map.
 - **Raw frames**: for each plot, the flight frames that show it best (the whole plot in frame, then the most top-down). They are placed with the camera positions of the orthomosaic the boundaries were drawn on. Raw frames are sharper than the map and do not smear in wind, so a Quick orthomosaic is enough. The flight's other cameras are matched by capture time and cut the same way, so a thermal camera gives each plot a thermal image and a canopy temperature.
 
+!!! tip "Orthomosaic or raw frames?"
+    | | Orthomosaic | Raw frames |
+    |---|---|---|
+    | Detail | the map's resolution (3-5 cm per pixel for Standard or Quick) | the camera's own (about 2 mm per pixel on our flights) |
+    | Wind | moving plants smear or double | each frame is one moment, no smear |
+    | Needs | the orthomosaic's quality | any orthomosaic of the flight (Quick is enough) |
+    | Thermal camera | its own thermal orthomosaic | matched to the RGB frames automatically, with canopy temperature |
+    | Use for | maps, canopy cover and height (trait extraction always uses the orthomosaic) | counting flowers, pods, panicles; looking at plots; thermal |
+
+    A Quick orthomosaic plus plot images from the raw frames took about 25 minutes in all on a 1,031-image flight, against about 100 minutes for a Standard orthomosaic, and gives plot images about 25 times sharper.
+
+    ![One plot: Quick orthomosaic, Standard orthomosaic and the raw frame](img/aerial/a-quality.webp)
+
 ![Plot images from the raw frames](img/aerial/a-frames.webp)
 
 1. **Orthomosaic or raw frames.**
@@ -122,6 +145,25 @@ One image per plot, for the plot viewer and for inference. Trait extraction does
 ![Thermal plot images](img/aerial/a-frames-thermal.webp)
 
 The thermal images are coloured on one scale for every plot. The `.tif` files in the download hold the temperatures.
+
+### Thermal camera data
+
+Upload the thermal frames as their own dataset, with the camera set to *Thermal* and the same experiment, site, crop, date and platform as the RGB flight. Then make the plot images from the **raw frames**: the thermal frames are handled with them, nothing else needs doing.
+
+What the app accepts:
+
+| Thermal files | What you get |
+|---|---|
+| Frames converted to °C (single-band `.tif`, such as the output of DJI's thermal tools, often in a `thermal_conv` folder) | thermal plot images and each plot's canopy temperature (recommended) |
+| FLIR Boson frames (16-bit `.tif`) or FLIR One Pro radiometric JPEGs | read on upload into raw signal and calibration, for the thermal viewer and a thermal orthomosaic; plot images in colour, no temperatures |
+| Other thermal images in colour (for example a drone's unconverted `_T.JPG`) | thermal plot images to look at, no temperatures |
+
+How the frames are matched:
+
+1. **By capture time.** Each RGB frame gets the thermal frame taken at the same moment (from DJI-style file names, else the photo's EXIF time, within 2 seconds; the frame numbers break ties).
+2. **Lined up with the RGB frame.** The two cameras share a gimbal, so a scale and a shift place the thermal frame in the RGB frame. They are found by matching the RGB frame's greenness with the thermal frame (plants are cooler than soil), as the median over the flight, then refined frame by frame where the frame lines up clearly.
+3. **Cut per plot like the RGB frames.** A thermal camera sees less ground than the wide camera, so a plot's thermal view is pieced together from several frames, each levelled to the best one where they overlap (frames more than 3 °C off are left out).
+4. **Canopy temperature.** The mean of the plot's thermal pixels that are at least 80% plant, the plant share measured in the RGB view of the same ground. Pixels that are partly soil read warmer and are left out. It is stored as the trait *Temp_veg_avg_C* and appears in Analyze.
 
 ## 7. Trait extraction
 

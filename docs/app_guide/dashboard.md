@@ -7,18 +7,15 @@
 ![The dashboard](img/home/h-dash.webp)
 
 1. **Dashboard or agent.**
-2. **Experiment and crop**: the dashboard covers one experiment, site and season, and one crop.
-3. **What needs you in Process**: runs that stopped with an error or need your input. *Open Process* goes there.
-4. **Pin** a card to keep it on your own tab, or **Hide** it.
-5. **Your own tabs** (*My views*). **+** adds one.
-
-The overview's cards:
-
-- **The data**: plots, dates, traits and sites.
-- **Traits over the season**: each trait's plot mean on each date, with a one-line summary of what changed.
-- **Which traits move together**: correlations between traits.
-- **Which traits are heritable**: broad-sense heritability (H²) of each trait, from a mixed model.
-- **BLUPs**: each accession's estimated genetic value per trait, to rank lines.
+2. **The overview, and your own tabs** (*My views*). **+** adds one; any card or Analyze view can be pinned there.
+3. **Experiment, year, site and crop.**
+4. **Every flight** of the season, as a thumbnail. Click one to open that date's run.
+5. **Next steps**: runs that need your input or stopped with an error, dates with no model run yet, and a suggested comparison.
+6. **The field on a date**: plots coloured by a trait. Click a plot to open it on the map.
+7. **A model's highest and lowest plots**, with their detections. Click one to open it.
+8. **Genotypes through the season**: the top genotypes named, the others in grey.
+9. **Which traits are heritable**: broad-sense heritability (H²) of each trait on each date, from a mixed model with genotype as a random effect (REML): H² = σ²g / (σ²g + σ²e / r), where r is the mean number of plots per genotype.
+10. **A trait through the season**: the field's spread on each date, with a one-line summary of what changed.
 
 ## Agent
 
@@ -31,6 +28,14 @@ The agent does in the app what you ask in plain words. It can:
 - run a GWAS.
 
 It follows **skills**: written procedures for each kind of task. Its runs, and anything it changed, carry a small robot mark in Process.
+
+It checks before it reports. A model's counts come with that model's report card for the date (see [Check a model on your plots](inference.md#check-a-model-on-your-plots)); where the counts are not checked against your plots, it says so and points to the fix.
+
+When something needs you (plot boundaries to check, a failed step, tiles to answer), its reply carries a **link to the page**:
+
+![The agent's reply, with links](img/home/h-agent-links.webp)
+
+ In the app the link opens that page. The agent also works from a terminal or from another assistant (through MCP): there the link is a web address of the app, or a `gemi://` link that opens the page in the desktop app.
 
 ![The agent](img/home/h-agent.webp)
 
@@ -47,5 +52,7 @@ Some example requests:
 - *"Which jobs failed this week, and why?"*
 - *"Is panicle count related to canopy height in the sorghum?"*
 - *"Run a GWAS of flowering time at Riverside 2015."*
+- *"Count flowers on the late-season flights too."*
+- *"Keep the Run across dates batch for the Davis dates going."*
 
 The agent works through the same app, so everything it does shows in Process, Analyze and the jobs panel like your own work.

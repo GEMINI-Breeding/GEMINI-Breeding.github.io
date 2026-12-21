@@ -85,6 +85,14 @@ Run only one of `npm run dev` and `npm run tauri:dev` at a time; both use port 5
 
 The agent from source: `cd agent && python -m gemi_agent serve` (for the app's Agent tab), or `python -m gemi_agent chat` in a terminal.
 
+### Links into the app
+
+The desktop app registers the `gemi://` link scheme: `gemi://process/<workspace>/run/<run>?step=plot_boundary_prep` opens that page in the running app (or starts it). The agent's replies link the page that needs the person; in a terminal or an MCP client the link is `GEMI_APP_URL` followed by the page's path (default `http://localhost:3333`; set `GEMI_APP_URL=gemi://` to open pages in the desktop app).
+
+### Run across dates
+
+The Process tab's *Run across dates* queue is stored on each run (`batchQueue` in the process store), so the app and the agent's `batch_queue`, `continue_runs` and `continue_run` tools see and carry on the same batches. A step is claimed (`claimedAt`, `claimedBy`) before it starts; a claim with no job after 10 minutes is released.
+
 ## Building the App
 Building the application requires environment-specific setups.
 
