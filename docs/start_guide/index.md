@@ -12,6 +12,14 @@ Welcome to the GEMINI Breeding project. Select a module below to get started.
 
     [:octicons-arrow-right-24: Installation & Usage](user_guide.md)
 
+-   __🤖 The GEMI Agent__
+
+    ---
+
+    Ask in plain words and it runs the pipeline for you, across every flight date, with open models that keep your data in-house.
+
+    [:octicons-arrow-right-24: What it does and how it was tested](agent.md)
+
 -   __👨‍💻 Developer Guide__
 
     ---

@@ -56,4 +56,4 @@ Some example requests:
 - *"Count flowers on the late-season flights too."*
 - *"Keep the Run across dates batch for the Davis dates going."*
 
-The agent works through the same app, so everything it does shows in Process, Analyze and the jobs panel like your own work.
+The agent works through the same app, so everything it does shows in Process, Analyze and the jobs panel like your own work. For what it can save you, which model to choose and how it was tested, see [The GEMI Agent](../start_guide/agent.md).

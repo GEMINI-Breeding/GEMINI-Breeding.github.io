@@ -60,9 +60,9 @@ The app signs in by itself with its own stack's account. To require a login (a s
 
 Then follow the [App Guide](../app_guide/index.md) for each step. Every page also has its own **Help** and guided tour.
 
-## Using GEMI from a coding agent
+## The agent
 
-The installed app contains `gemi-agent`, with every tool the in-app agent has. A coding agent (Claude Code, Codex, Gemini CLI or any MCP client) can use it with its own model; see the [agent guide](https://github.com/GEMINI-Breeding/GEMINI-App/blob/main/docs/AGENT.md).
+What the agent can do for you, how it asks before acting, which model to choose, and how we tested small open models: see [The GEMI Agent](agent.md). It also explains how to drive GEMI from a coding assistant (Claude Code, Codex, Gemini CLI or any MCP client).
 
 ## Example data
 
