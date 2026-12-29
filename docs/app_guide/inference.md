@@ -78,9 +78,15 @@ Model health is each model's **report card** from the validated plots: how many 
 | **Add a crop classifier** | it finds the objects but also boxes look-alikes, or disagrees on some dates |
 | **Replace** | it finds under a tenth of the objects |
 
-**Model check** opens each object's comparison: every model's count error on the validated plots it never trained on, the best threshold, and the error date by date.
+**Model check** compares every model for one kind of object on the validated plots it never trained on.
 
 ![Model check](img/inference/i-health.webp)
+
+1. **4 · Model check (count error per date).**
+2. **One object** (flower, pod…): click it to open its comparison.
+3. **Count error and threshold**: each model's count error per plot on those fresh plots (with its 95 % range), the threshold that best matches your counts, and the bias.
+4. **Use it**: **Count with** that threshold (Analyze's counts use it after the next run), **Validate with this** model from now on, or **Run on** the validated plots the model has not run on yet.
+5. **Count error per date**: the same error, date by date, with count / hand count and the number of plots in brackets. Amber: too few plots on that date, so its threshold comes from the other dates.
 
 ## Classifier loop
 
