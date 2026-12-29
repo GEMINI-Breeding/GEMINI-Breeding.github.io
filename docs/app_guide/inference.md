@@ -63,14 +63,14 @@ Before trusting a model's counts, check it against a few plots you have looked a
 ![Training → Counting track](img/inference/i-validate.webp)
 
 1. **Experiment.**
-2. **Each model's report card**, one row per kind of object (flower, pod…): on how many dates it was checked, how many of your objects it **found**, how many of its boxes were **false**, and the recommended route (see below).
-3. **The next plot to validate.**
-4. **One column per date.** Each cell says how many plots are validated on that date: **Prepare** makes a sample of plots with the model's boxes, **Validate** opens the next plot. In a plot, keep or reject each box, draw the ones the model missed, then **Plot validated**. Some dates are set aside as a **test set**: their plots are never trained on, so they can check any model fairly.
-5. **The model and the label set** for each object.
+2. **The counting track**: *Validate*, *Model health*, *Improve*, *Model check*, *Use*. A click goes to that part of the page.
+3. **One column per date.** Each cell says how many plots are validated on that date: **Prepare** makes a sample of plots with the model's boxes, **Validate** opens the next plot. In a plot, keep or reject each box, draw the ones the model missed, then **Plot validated**. Some dates are set aside as a **test set**: their plots are never trained on, so they can check any model fairly.
+4. **The model and the label set** for each object.
+5. **Model health**, one row per kind of object (flower, pod…): on how many dates it was checked, how many of your objects it **found**, how many of its boxes were **false**, the recommended route (see below), and the **next plot to validate**.
 
-Below the table are three tabs: the *Classifier loop*, *Compare models* and *How validating works*.
+Below it are three tabs: *3 · Improve (crop classifier)*, *4 · Model check (count error per date)* and *How validating works*.
 
-Each model gets a **report card** from the validated plots: how many of your objects it found, how many of its boxes were wrong, and whether its counts rank the test-set plots the way your counts do, date by date. The table recommends a route:
+Model health is each model's **report card** from the validated plots: how many of your objects it found, how many of its boxes were wrong, and whether its counts rank the test-set plots the way your counts do, date by date. The table recommends a route:
 
 | Route | When |
 |---|---|
@@ -78,9 +78,9 @@ Each model gets a **report card** from the validated plots: how many of your obj
 | **Add a crop classifier** | it finds the objects but also boxes look-alikes, or disagrees on some dates |
 | **Replace** | it finds under a tenth of the objects |
 
-**Compare models** opens each object's comparison: every model's count error on the validated plots it never trained on, the best threshold, and the error date by date.
+**Model check** opens each object's comparison: every model's count error on the validated plots it never trained on, the best threshold, and the error date by date.
 
-![Compare models](img/inference/i-health.webp)
+![Model check](img/inference/i-health.webp)
 
 ## Classifier loop
 
@@ -88,7 +88,7 @@ When the report card says *Add a crop classifier*, the model's boxes are kept as
 
 ![The classifier loop](img/inference/i-loop.webp)
 
-1. **The tabs** below the validation table.
+1. **The tabs** below the model health table.
 2. **Pick the object.** The one the report card sends to a classifier is marked *recommended*.
 3. **Start from** your validated plots or from scratch, and the **goal**: filled in with the fewest answers that can settle (15 on each date and 100 in all, in whole pages). Type over it if you like. The first time, **Prepare all dates** reads every candidate box on every plot and date once (a few minutes per date on a graphics card).
 4. **Next page**, or **Save as model** once it has settled.

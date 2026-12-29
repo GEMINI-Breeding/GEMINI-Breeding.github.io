@@ -179,8 +179,8 @@ The results are stored per plot and appear in Analyze.
 
 ![Trait extraction results](img/aerial/a-traits.webp)
 
-1. **Each trait's summary**: its mean and range across the plots. Open it **through the season** (a chart) or as a **table**.
-2. **Canopy − air temperature** compares each plot's canopy temperature with the air temperature from a weather station at the flight's time. Below zero, the canopy is cooler than the air (transpiring). Upload a station's records with **Add a station**, pick the station and time window, then **Save as a trait**. The same comparison for every flight of the season is in *Files → View → Weather* (see [Weather](upload.md#weather)).
+1. **Each trait's summary**: its mean and range across the plots, from the latest results. Open it **through the season** (a chart) or as a **table**.
+2. **Canopy − air temperature** for the date is in *Files → View → Weather* (see [Weather](upload.md#weather)): each plot's canopy temperature against a weather station's air temperature at the flight's time. Below zero, the canopy is cooler than the air (transpiring).
 
 ## 8. Models
 

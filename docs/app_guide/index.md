@@ -17,7 +17,7 @@ This guide describes GEMI **v0.1.2** ([release notes and downloads](https://gith
 
 1. **Sections**: the parts of the app.
 2. **Where your data is**: this computer, or a cluster session (yours, or one your group shares). Everything you see, and every job you start, lives there. Each place keeps its own experiments: switching moves nothing.
-3. **Your account**: sign out, and switch between light and dark themes (*Appearance*).
+3. **Appearance**: light or dark theme. Signed in to a shared session, your account (sign out) is just above it.
 4. **Help and tours**: what the page does, and a guided tour of it.
 
 ## Help on every page

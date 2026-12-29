@@ -38,7 +38,7 @@ Open a workspace to see its runs: one row per date, one column per step.
 
 Starts the same steps on every date of the pipeline and skips dates where a step is already done. It works for drone and ground pipelines. Tick the steps to run:
 
-- **Quick map** (drone): a fast orthomosaic per flight, enough to place plot boundaries and pick raw frames.
+- **Quick orthomosaic** (drone): a fast map per flight, enough to place plot boundaries and pick raw frames.
 - **Plot images**: from the orthomosaic, or from the raw frames.
 - **Trait extraction.**
 - **Models**, with one or more models per crop.
