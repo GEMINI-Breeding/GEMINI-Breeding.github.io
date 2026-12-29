@@ -1,17 +1,17 @@
 # Aerial Pipeline
 
-The aerial pipeline turns one drone flight into a field map, then into plots, plot images and per-plot traits. Each flight date is a run. Open one from the workspace's run list (see [Workspaces & Runs](workspaces.md)). The steps, in order:
+The aerial pipeline turns one drone flight into a field map, then into plots, plot images and per-plot traits. Each flight date is a run. Open one from the workspace's run list (see [Workspaces & Runs](workspaces.md)). The steps, in order, grouped in three phases on the run page (*Images in*, *Map and plots*, *Traits*):
 
 | Step | What it does | Needed? |
 |---|---|---|
 | 1. Data sync | Checks the images are in place and reads each one's GPS position | Yes (automatic) |
-| 2. Image exclusion | Leave out take-off, landing, blurry or off-field images | Optional |
-| 3. GCP selection | Mark ground control points for accurate positions | Optional, recommended |
+| 2. Review images | Leave out take-off, landing, blurry or off-field images | Optional |
+| 3. Ground control points | Mark ground control points (GCPs) for accurate positions | Optional, recommended |
 | 4. Orthomosaic | Stitch the images into one map of the field, with an elevation model | Yes |
 | 5. Plot boundaries | Place the plot grid on the map and attach the field design | Yes |
-| 6. Plot images | One image per plot, cut from the map or picked from the raw frames | For inference and viewing |
+| 6. Plot images | One image per plot, cut from the map or picked from the raw frames | For models and viewing |
 | 7. Trait extraction | Vegetation fraction, canopy height, canopy temperature per plot | Yes |
-| 8. Inference | Run a model on the plot images (counts, detections) | Optional |
+| 8. Models | Run a model on the plot images (counts, detections, classes) | Optional |
 
 A run that starts from an uploaded orthomosaic skips steps 1–4.
 
@@ -21,7 +21,7 @@ A run that starts from an uploaded orthomosaic skips steps 1–4.
 
 Confirms the run's images are present and reads each image's GPS position. Nothing needs doing unless the images carry no position, or a poor one (a phone camera, for example). In that case, upload the drone's flight log or a GPS track (*GPS Logs*: ArduPilot `.bin`/`.log`, GPX, NMEA, CSV, `.pos`) or a GPS table (*Synced Metadata*) for the same date. **Start Sync** lists the logs it found; positions are interpolated at each image's capture time. If the camera's clock has no time zone, it is shifted by the whole hours that fit the log, or set the zone in the dialog. The result names the logs used, the clock shift, and any images left without a position.
 
-## 2. Image exclusion (optional)
+## 2. Review images (optional)
 
 Every image is a dot on a satellite map. Leave out the ones ODM should not use: take-off and landing frames, turns, blurry shots, frames off the field.
 
@@ -31,7 +31,7 @@ Every image is a dot on a satellite map. Leave out the ones ODM should not use: 
 2. The count of images **kept and left out**.
 3. **Save & complete**, or **Skip** the step.
 
-## 3. GCP selection (optional, recommended)
+## 3. Ground control points (optional, recommended)
 
 Ground control points (GCPs) are markers on the ground at surveyed positions. Marking them in the images ties the orthomosaic to its true position, so maps of different dates line up. ODM needs at least three GCPs marked to use them.
 
@@ -45,12 +45,12 @@ Ground control points (GCPs) are markers on the ground at surveyed positions. Ma
 ![GCP selection: marking](img/aerial/g-gcp-low.webp)
 
 5. **Step through** the images near the GCP.
-6. **Click the marker's centre** in the image. Right-click a mark to remove it. Mark each GCP in every photo that shows it.
+6. **Click the marker's center** in the image. Right-click a mark to remove it. Mark each GCP in every photo that shows it.
 7. **Save & complete** writes the GCP file ODM reads. ODM uses the GCPs when at least three are marked, each in three or more photos.
 
 ## 4. Orthomosaic
 
-Runs OpenDroneMap on the images (and GCPs, if marked). The result is an orthomosaic and an elevation model; the elevation model gives plant height.
+Runs OpenDroneMap on the images (and GCPs, if marked). The result is an orthomosaic and an elevation model; the elevation model gives plant height. Once built, the step shows a preview of the map, the ground it covers, its resolution, the number of images and the file size.
 
 ![The orthomosaic step](img/aerial/a-ortho.webp)
 
@@ -62,18 +62,20 @@ Each build is kept as a **version**:
 
 ![Re-run with a quality](img/aerial/a-ortho-rerun.webp)
 
-Pick a quality when building:
+Pick a quality when building. Three main choices, by what the map is for, and the rest under *More*:
 
 | Quality | Use it for |
 |---|---|
-| **Quick (boundaries + raw frames)** | Placing plot boundaries and picking raw frames per plot. A 5 cm/px map from the sparse reconstruction, so wind-blown plants do not smear it. Fast. Use it when the full orthomosaic falls apart in wind. |
-| **Draft** | Fast previews (5 cm/px). |
-| **Standard** | Most surveys (3 cm/px). |
-| **High Quality** | Final maps (2 cm/px). |
-| **Ultra** | The finest maps (1 cm/px). Very slow and memory-hungry. |
-| **Detailed map** | A 1 cm/px map for plant counts and plot images, with light 3D. Fits where Ultra runs out of memory. |
-| **Plant height** | Canopy height: a dense point cloud and a 2 cm elevation model, with a 2 cm map. Needs some bare soil in or near each plot. |
-| **Custom** | Your own OpenDroneMap options. |
+| **Quick map** | Placing plot boundaries; counts and plot images then come from the raw frames, which are sharper. A 5 cm/px map from the sparse reconstruction, so wind-blown plants do not smear it (about 15–25 min). No canopy height. |
+| **Standard** | Canopy cover, temperature and plot images from the map (3 cm/px; about 1–2 h on CPU, about 50 min with a GPU). |
+| **Plant height** | Canopy height (canopy top minus bare soil): a 2 cm surface model. Needs some soil in view of each plot. Slow. |
+| *More:* **High quality** | A finer map (2 cm/px) for larger objects and height. Slow. |
+| *More:* **Detailed map** | A 1 cm/px map with light 3D, for small objects where Ultra runs out of memory. |
+| *More:* **Ultra** | The finest map and model (1 cm/px), if memory allows. Very slow. |
+| *More:* **Draft** | An older quick preview (5 cm/px); Quick map is usually the better choice. |
+| *More:* **Custom ODM flags** | Your own OpenDroneMap options. |
+
+When a build fails, the step says why where it can, for example a map stretched over kilometers by stray images.
 
 How long a build takes, measured on one cowpea flight of 1,031 images:
 
@@ -90,7 +92,7 @@ The viewer (the eye icon) shows the map. It downloads as a GeoTIFF, or as a Clou
 
 ## 5. Plot boundaries
 
-Place one polygon per plot over the orthomosaic and attach the field design: plot number, row, column and accession. Boundaries saved for one date can be imported to another and shifted to fit.
+Place one polygon per plot over the orthomosaic and attach the field design: plot number, row, column, accession, and block and treatment when the design has them. Boundaries saved for one date can be imported to another and shifted to fit. The shift moves the plots as a whole, which suits maps referenced with RTK or GCPs; maps placed by phone GPS can also differ in scale, so check them plot by plot. Once saved, the step shows the active plots over the orthomosaic, with the plot count, blocks, plot size and version.
 
 ![The plot boundary tool](img/aerial/a-bounds.webp)
 
@@ -110,7 +112,7 @@ Below the map, **Grid** builds the plots for you:
 - **Import GeoJSON** or **Download GeoJSON** to move boundaries in or out of GIS software.
 
 !!! tip "Several treatments in one field"
-    When a field was flown in parts (for example a well-watered and a drought block), the tool shows each part's orthomosaic where it is nearest. One set of boundaries can cover both, and each plot's results are kept with its treatment.
+    When a field was flown in parts (for example a well-watered and a drought block), the tool shows each part's orthomosaic where it is nearest. One set of boundaries can cover both, each plot's image is cut from the map that covers it, and each plot's results are kept with its treatment.
 
 ## 6. Plot images
 
@@ -144,7 +146,7 @@ One image per plot, for the plot viewer and for inference. Trait extraction does
 
 ![Thermal plot images](img/aerial/a-frames-thermal.webp)
 
-The thermal images are coloured on one scale for every plot. The `.tif` files in the download hold the temperatures.
+The thermal images are colored on one scale for every plot. The `.tif` files in the download hold the temperatures.
 
 ### Thermal camera data
 
@@ -155,8 +157,8 @@ What the app accepts:
 | Thermal files | What you get |
 |---|---|
 | Frames converted to °C (single-band `.tif`, such as the output of DJI's thermal tools, often in a `thermal_conv` folder) | thermal plot images and each plot's canopy temperature (recommended) |
-| FLIR Boson frames (16-bit `.tif`) or FLIR One Pro radiometric JPEGs | read on upload into raw signal and calibration, for the thermal viewer and a thermal orthomosaic; plot images in colour, no temperatures |
-| Other thermal images in colour (for example a drone's unconverted `_T.JPG`) | thermal plot images to look at, no temperatures |
+| FLIR Boson frames (16-bit `.tif`) or FLIR One Pro radiometric JPEGs | read on upload into raw signal and calibration, for the thermal viewer and a thermal orthomosaic; plot images in color, no temperatures |
+| Other thermal images in color (for example a drone's unconverted `_T.JPG`) | thermal plot images to look at, no temperatures |
 
 How the frames are matched:
 
@@ -178,8 +180,8 @@ The results are stored per plot and appear in Analyze.
 ![Trait extraction results](img/aerial/a-traits.webp)
 
 1. **Each trait's summary**: its mean and range across the plots. Open it **through the season** (a chart) or as a **table**.
-2. **Canopy − air temperature** compares each plot's canopy temperature with the air temperature from a weather station at the flight's time. Below zero, the canopy is cooler than the air (transpiring). Upload a station's records with **Add a station**, pick the station and time window, then **Save as a trait**.
+2. **Canopy − air temperature** compares each plot's canopy temperature with the air temperature from a weather station at the flight's time. Below zero, the canopy is cooler than the air (transpiring). Upload a station's records with **Add a station**, pick the station and time window, then **Save as a trait**. The same comparison for every flight of the season is in *Files → View → Weather* (see [Weather](upload.md#weather)).
 
-## 8. Inference
+## 8. Models
 
 Runs a detection, segmentation or classification model over the plot images, for example to count panicles, flowers or pods. Its counts are stored per plot as traits. See [Inference & Training](inference.md).

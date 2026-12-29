@@ -2,16 +2,20 @@
 
 The ground pipeline processes images taken along the rows: a rover such as a Farm-ng Amiga driving the beds, or a person carrying a phone or camera (handheld). Each plot's stretch of frames is marked. Its plot images are then either stitched into one image of the plot, or taken from the plot's own raw frames. Those images go to Analyze and can be run through a model.
 
-**Rover:** upload the `.bin` logs as **Farm-ng Binary File**. **Handheld:** upload the photos as **Image Data** with platform *Handheld* (see [Upload](upload.md)). Create a **Ground** pipeline in the workspace, then add a run for the upload.
+**Rover:** upload the `.bin` logs as **Farm-ng Binary File**. **Handheld:** upload the photos as **Image Data** with platform *Handheld* (see [Upload](upload.md)). Create a **Ground** pipeline in the workspace, then add a run for the upload. Each date is its own run. When a run is opened, the app reads its uploaded files to recognize the device (an Amiga's `.bin` logs, a phone rig's per-photo GPS files, photos with or without GPS) and suggests the matching path: where positions come from and where plot images come from. The plot-image path is chosen once for the run.
 
 | Step | What it does |
 |---|---|
+| Extraction (rover) | The `.bin` logs are unpacked into frames and GPS on upload; nothing to start |
 | 1. Data sync | Gives every frame its position: the rover log's GPS, or the photos' own GPS or a GPS log |
-| 2. Plot marking | Marks the start and end frame of every plot |
+| 2. Plot marking | Marks the start and end frame of every plot, per date |
 | 3. Stitching (optional) | Stitches each plot's frames into one image (AgRowStitch) and georeferences it |
 | 4. Plot boundaries | One polygon per plot with the field design attached (for the stitched plots) |
 | 5. Plot images | Each plot's images: its stitched image, its raw frames, or one photo per plot |
-| 6. Inference | Runs a model on the plot images (optional) |
+| 6. Trait extraction (optional) | Vegetation fraction of each plot image, saved as a trait |
+| 7. Models (optional) | Runs a model on the plot images |
+
+Steps that a run's path does not need are skipped by **Next**. **Run across dates** on the run list repeats the ground steps on many dates (see [Workspaces & Runs](workspaces.md#run-across-dates)).
 
 Which way through depends on the images:
 
@@ -51,7 +55,7 @@ Each plot is a stretch of frames between a start frame and an end frame. Open th
 2. **The frame you are on.** Zoom with the wheel or the buttons; the *Step* setting skips several frames at a time.
 3. **Mark start / end** of the current plot.
 4. **Plot by plot**: go to a plot by number, or step through them. **+** adds a plot, the bin deletes it.
-5. **Every plot on the track** as a strip: green is marked, amber needs a check (a marking carried over from another date, or a frame that no longer exists). Click a segment to go to that plot.
+5. **Every plot on the track** as a strip: green is marked, amber needs a check (a marking carried over from another date, or a frame that no longer exists). Click a segment to go to that plot. Markings are kept **per date**: a new date starts from an earlier date's markings, marked *carried over, not checked* until you confirm them on that date.
 6. **Check a plot**: its start and end frames are shown side by side. *Looks right · next* (`Y`) confirms it and moves on. Set the **stitching direction** for the plot below it.
 7. **GPS map**: the track, with the current frame on it.
 8. **Mark automatically** marks the whole track from the crop rows. It uses the plots per bed and the plot spacing recorded for the run; review the result afterwards.
@@ -75,7 +79,7 @@ Stitching settings (cropping, direction and others) are in the pipeline's **Sett
 
 ## 4. Plot boundaries
 
-The same tool as in the aerial pipeline (see [Plot boundaries](aerial_pipeline.md#5-plot-boundaries)), drawn over the stitched mosaic. Boundaries can also be generated from the stitched plots themselves. The raw frames use boundaries only to name plots by GPS; plots marked from drone boundaries, or paired with a field design, need none.
+The same tool as in the aerial pipeline (see [Plot boundaries](aerial_pipeline.md#5-plot-boundaries)), drawn over the stitched mosaic. Boundaries can also be generated from the stitched plots themselves. Noisy rover GPS can be **straightened** onto straight, evenly spaced bed lines, once you give the driving pattern and the start bed. The raw frames use boundaries only to name plots by GPS; plots marked from drone boundaries, or paired with a field design, need none.
 
 ![Plot boundaries on a stitched mosaic](img/ground/gr-bounds.webp)
 
@@ -93,7 +97,11 @@ Choose where each plot's images come from:
 
 The plot images appear in *Analyze → Query* and in the plot viewer beside the drone's.
 
-## 6. Inference
+## 6. Trait extraction (optional)
+
+Measures the vegetation fraction (the share of green plants) of each plot image and saves it as a trait, as the aerial pipeline does from the orthomosaic.
+
+## 7. Models
 
 Runs a model on the plot images, for example to count flowers. For raw frames, pick the image source **Every frame of each plot, no overlap (counts summed)**: each plot's count is the sum over its tiles. See [Inference & Training](inference.md).
 

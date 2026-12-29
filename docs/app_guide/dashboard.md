@@ -11,11 +11,11 @@
 3. **Experiment, year, site and crop.**
 4. **Every flight** of the season, as a thumbnail. Click one to open that date's run.
 5. **Next steps**: runs that need your input or stopped with an error, dates with no model run yet, and a suggested comparison.
-6. **The field on a date**: plots coloured by a trait. Click a plot to open it on the map.
+6. **The field on a date**: plots colored by a trait. Click a plot to open it on the map.
 7. **A model's highest and lowest plots**, with their detections. Click one to open it.
-8. **Genotypes through the season**: the top genotypes named, the others in grey.
+8. **Genotypes through the season**: the top genotypes named, the others in gray.
 9. **Which traits are heritable**: broad-sense heritability (H²) of each trait on each date, from a mixed model with genotype as a random effect (REML): H² = σ²g / (σ²g + σ²e / r), where r is the mean number of plots per genotype.
-10. **A trait through the season**: the field's spread on each date, with a one-line summary of what changed.
+10. **Through the season**: up to five traits measured through the season, each with a small curve and its first and last field mean in its own units. Click one to open it.
 
 ## Agent
 
@@ -25,6 +25,7 @@ The agent does in the app what you ask in plain words. It can:
 - run pipeline steps and mark plots;
 - check jobs and tell you why one failed;
 - answer questions about the traits;
+- check a trait against your field measurements, and fit season curves;
 - run a GWAS.
 
 It follows **skills**: written procedures for each kind of task. Its runs, and anything it changed, carry a small robot mark in Process.

@@ -8,6 +8,7 @@
 - **Data & services**: where the data is stored and which services the app talks to.
 - **Compute**: see below.
 - **Sign-in.**
+- **Move data between installs**: see below.
 - **About.**
 
 ![Settings → Application](img/settings/s-app.webp)
@@ -29,6 +30,12 @@ A worker starts when a job needs it and stops after a while with no jobs. Two wo
 On a cluster, **Share this session with my group** lets members of your group join the same session: they start their own workers on their own allocation and work on the same data.
 
 ![Settings → Compute](img/settings/s-compute.webp)
+
+On a cluster, the core starts a worker whenever jobs of its kind are waiting, so work started by you or the agent goes on with the app closed.
+
+### Move data between installs
+
+Export part of an experiment (season, site, population, traits, dates) to a bundle file: its layout and boundaries, trait records, field measurements and saved field checks. Choose whether plot images come along (none, smaller copies to look at, or full size, optionally with the orthomosaics); the export says how many files and how large before it starts. On the other install, import the bundle, see what it would add, and bring it in, optionally as a copy under another name.
 
 ### Keys & tokens
 

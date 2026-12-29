@@ -4,12 +4,14 @@ GEMI takes field data from upload to traits. Drone flights and rover runs become
 
 The work happens in four places, each in the sidebar:
 
-1. **Files**: upload drone images, rover logs, orthomosaics, field designs and trait tables.
+1. **Files**: upload drone images, rover logs, orthomosaics, field designs, field measurements and weather, and view what is stored.
 2. **Process**: each upload becomes a *run*. A run's steps turn it into plot boundaries, plot images and traits.
-3. **Analyze**: tables, charts and maps of the traits, plot by plot through the season.
+3. **Analyze**: explore the traits plot by plot through the season, check them against your field measurements, and compare plantings.
 4. **Home**: a dashboard built from your data, and an agent that can do any of the above when you ask in plain words.
 
-**Genotyping** holds marker data and genome-wide association studies (GWAS). **Settings** and **Console** cover setup and logs.
+**Training** labels images and plots, trains models and checks them. **Genotyping** holds marker data and genome-wide association studies (GWAS). **Settings** and **Console** cover setup and logs.
+
+This guide describes GEMI **v0.1.2** ([release notes and downloads](https://github.com/GEMINI-Breeding/GEMINI-App/releases/tag/v0.1.2)).
 
 ![The app's layout](img/overview/o-layout.webp)
 
@@ -66,7 +68,7 @@ Jobs, uploads and copies in progress appear in a panel at the bottom right of ev
 
     ---
 
-    Run detection models on plot images, check their results, label images and train your own.
+    Run models on plot images, check their results, label images or whole plots and train your own.
 
     [:octicons-arrow-right-24: Inference & Training](inference.md)
 
@@ -74,7 +76,7 @@ Jobs, uploads and copies in progress appear in a panel at the bottom right of ev
 
     ---
 
-    Table, plot images through the season, single traits, several traits together, maps and weather.
+    Explore traits, improve a trait against field measurements and season curves, and compare plantings.
 
     [:octicons-arrow-right-24: Analyze](analyze.md)
 
@@ -98,7 +100,7 @@ Jobs, uploads and copies in progress appear in a panel at the bottom right of ev
 
     ---
 
-    Where work runs, keys and tokens, and the log.
+    Where work runs, keys and tokens, moving data between installs, and the log.
 
     [:octicons-arrow-right-24: Settings & Console](settings.md)
 
