@@ -1,0 +1,1298 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../user_guide/">
+      
+      
+        <link rel="next" href="../developer_guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/gemini_small_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The GEMI Agent - GEMINI Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-gemi-agent" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="GEMINI Documentation" class="md-header__button md-logo" aria-label="GEMINI Documentation" data-md-component="logo">
+      
+  <img src="../../assets/gemini_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GEMINI Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The GEMI Agent
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="GEMINI Documentation" class="md-nav__button md-logo" aria-label="GEMINI Documentation" data-md-component="logo">
+      
+  <img src="../../assets/gemini_logo.png" alt="logo">
+
+    </a>
+    GEMINI Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GEMI Agent
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The GEMI Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-it-can-save-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it can save you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-asks-you-and-what-it-never-guesses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it asks you, and what it never guesses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-we-tested-smaller-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How we tested smaller models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-gemi-from-another-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using GEMI from another assistant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-developers-how-it-is-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For developers: how it is built
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../app_guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    App Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/upload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workspaces &amp; Runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/aerial_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aerial Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/ground_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ground Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference &amp; Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/analyze/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/genotyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genotyping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home: Dashboard &amp; Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_guide/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings &amp; Console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hardware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/Amiga/1-%20AmigaQSG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amiga
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/Drone/3%20-%20Drone%20SOP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/Weather%20Station/1-%20Weather%20Station%20Build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weather Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-gemi-agent">The GEMI Agent</h1>
+<p>GEMI's agent is an assistant built into the app. You tell it in plain words what you want: <em>"process all the Davis drone flights up to plot images"</em>, <em>"why did last night's orthomosaic fail?"</em>, <em>"which lines flowered earliest, and does the drone data agree?"</em>. It does the work through the same steps you would use in the app. Everything it does shows up in Process, Analyze and the jobs panel, as if you had done it yourself.</p>
+<p>You never have to use it: every step can be done by hand. But much of image-based phenotyping is repetitive work between decisions: starting the next step on every flight date, waiting for a job, checking why one failed, filing images under the right plot. The agent takes that work over and leaves you the decisions.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../app_guide/img/home/h-agent-links.webp" data-desc-position="bottom"><img alt="The agent's reply, with links into the app" src="../../app_guide/img/home/h-agent-links.webp"></a></p>
+<h2 id="what-it-can-save-you">What it can save you</h2>
+<table>
+<thead>
+<tr>
+<th>Without the agent</th>
+<th>With the agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open each flight date, start the orthomosaic, come back hours later, start plot boundaries, then plot images, then traits, date by date.</td>
+<td><em>"Process all the 2026 Davis drone flights up to traits."</em> It starts every step that is due on every date, earliest date first, and carries on as jobs finish. It stops only for what needs you.</td>
+</tr>
+<tr>
+<td>Draw plot boundaries again on every date.</td>
+<td>It draws them once on the earliest date, from your field design, shows you an overlay to confirm, and moves the same plots onto every later date. Each plot keeps its label and genotype.</td>
+</tr>
+<tr>
+<td>Step through a rover track frame by frame to mark where each plot starts and ends.</td>
+<td>It marks the whole track from the crop itself: plants in the plots, bare ground in the alleys. It shows you only the passes it is unsure of. On a Riverside cowpea track it placed all 56 plots correctly.</td>
+</tr>
+<tr>
+<td>Read a job log to work out why it failed.</td>
+<td><em>"Why did the orthomosaic fail?"</em> It reads the log and tells you the cause: a setup fault, missing images, too little overlap or memory. It also tells you what to change.</td>
+</tr>
+<tr>
+<td>Set up a cluster: install the stack, choose partitions, write job scripts, start workers.</td>
+<td>Give it your SSH login. It surveys the cluster, proposes where each part should run, and asks before each change.</td>
+</tr>
+<tr>
+<td>Choose processing settings by trial and error.</td>
+<td>It asks once what you are measuring and picks settings to match. For counting flowers or pods it uses the quick orthomosaic, then plot images cut from the sharper raw photos. On one cowpea flight (1,031 photos) that took 17 minutes, against 101 minutes for the standard map.</td>
+</tr>
+<tr>
+<td>Export traits, then write a script to answer a question.</td>
+<td><em>"Which cowpea lines flowered earliest, and does the drone data agree with our hand-recorded flowering times?"</em> It finds the traits, runs the analysis and answers, with a link that opens the analysis in Analyze.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">A real answer</p>
+<p>Asked the flowering question above about the GEMINI 2026 Davis cowpea data, the agent used an open model (Gemma 4 31B) on the group's cluster and answered in 83 seconds. It looked up which traits were measured, ranked the lines by days to flowering, and compared plot by plot: <em>"Earliest: MAGIC005, CB27 and MAGIC202. Drone flower counts agree with the hand flowering times (r −0.46 over 104 plots): earlier lines had more flowers."</em> The run was read-only: nothing was saved or changed.</p>
+</div>
+<p>Long jobs keep going when you close the app. The agent can queue later steps (<em>"run the flower model on every date once its plot images are ready"</em>). The queue is shared with the Process tab's <strong>Run across dates</strong>, so whichever side is around starts each step when its inputs are ready. On a cluster, workers start for waiting jobs and stop when idle, so an overnight batch costs only the compute it uses.</p>
+<h2 id="what-it-asks-you-and-what-it-never-guesses">What it asks you, and what it never guesses</h2>
+<p>The agent is built to ask rather than guess wherever a wrong guess would file data under the wrong plot or waste hours of compute:</p>
+<ul>
+<li><strong>Facts only you know.</strong> Which end of the field tier 1 is at, which side the first bed is on, how many plots per bed, where the rover started, which field design file belongs to a flight. It asks once and remembers them for the run.</li>
+<li><strong>A look before anything is saved.</strong> Plot boundaries are shown as an overlay for you to confirm. Uploads are tried as a dry run first.</li>
+<li><strong>Permission before changes.</strong> Starting or ending a cluster session, changing the setup and deleting anything all need your yes. Routine work inside your setup (uploads, pipeline jobs, reading results) goes ahead without asking.</li>
+<li><strong>No made-up results.</strong> A model that found nothing is reported as a result, not "fixed" by lowering its threshold.</li>
+</ul>
+<p>When it needs you to do something in the app, such as drawing or checking boundaries or picking ground control points, its reply links straight to that page.</p>
+<h2 id="choosing-a-model">Choosing a model</h2>
+<p>The agent "thinks" with a language model. You choose it in the first-run walkthrough, or later from the gear icon on the Agent tab:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Your data</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>An open model on this computer</strong> (through Ollama, installed for you)</td>
+<td>stays on your computer</td>
+<td>a graphics card helps a lot; small models fit a 6 GB laptop GPU</td>
+</tr>
+<tr>
+<td><strong>An open model on your cluster</strong></td>
+<td>stays on your cluster</td>
+<td>a GPU partition; setup takes 20 to 60 minutes the first time</td>
+</tr>
+<tr>
+<td><strong>A hosted model</strong> (Anthropic Claude, OpenAI or a compatible service)</td>
+<td>goes to that provider</td>
+<td>an API key; quickest to start</td>
+</tr>
+</tbody>
+</table>
+<p>Open models are free and keep field data in-house. That is why we tested how small an open model can be and still run GEMI's steps reliably.</p>
+<h2 id="how-we-tested-smaller-models">How we tested smaller models</h2>
+<p>A large hosted model can usually work out what to do from instructions. A small model you can run on a laptop often cannot. Small models get the meaning right but the details wrong: they assemble a storage path wrongly, skip the "preview before saving" step, or guess a missing label instead of asking. We wanted the agent to work on the free models people can run themselves, so we measured where those models fail and changed the app around them.</p>
+<p><strong>The checks.</strong> Each check gives the real agent one request a person might type, such as <em>"upload this drone flight"</em>, <em>"why did this job fail?"</em>, <em>"mark the plots on this rover track"</em> or <em>"stop the idle worker"</em>. It runs the request against a simulated copy of the app, where heavy jobs are replaced by stand-ins. Then it inspects what the agent <em>did</em>: which steps it called, with which settings, and whether its reply gave you the facts you need. There are 27 scenarios across nine areas, each worded three ways: 81 checks per model.</p>
+<p><strong>What made the difference.</strong> Better instructions barely helped. Moving decisions out of the model and into the app's tools did:</p>
+<table>
+<thead>
+<tr>
+<th>Small models struggled to…</th>
+<th>So the tools now…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compose storage paths and job ids</td>
+<td>accept everyday names ("the Davis drone flight of 21 August") and find the run themselves</td>
+</tr>
+<tr>
+<td>hold a long multi-step order in mind</td>
+<td>hand back the next step after each one, already filled in</td>
+</tr>
+<tr>
+<td>match exact wording ("north" vs "north end")</td>
+<td>accept ordinary words and normalize them</td>
+</tr>
+<tr>
+<td>know when to ask</td>
+<td>refuse to go on without a missing fact, and name exactly what to ask you</td>
+</tr>
+<tr>
+<td>carry facts to the final reply</td>
+<td>repeat what you need to hear in their last result</td>
+</tr>
+<tr>
+<td>read positions off pictures</td>
+<td>measure them instead (rover plot marking from plant cover, no stakes or picture reading)</td>
+</tr>
+</tbody>
+</table>
+<p>On top of these, a <strong>guided mode</strong> gives smaller models extra help. It hands them the stage guide that fits the request before they start, makes "wait" and "read the result" steps for them, and adds any page links their reply left out. In v0.1.2 it is turned on in the agent's settings file (see <em>For developers</em> below).</p>
+<p><strong>Results</strong> (checks passed out of 81; models served on one GPU):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size</th>
+<th>Without guided mode</th>
+<th>With guided mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4 31B</td>
+<td>31B</td>
+<td>70</td>
+<td>78</td>
+</tr>
+<tr>
+<td>Gemma 4 26B A4B</td>
+<td>26B, 4B active</td>
+<td>56</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td>12B</td>
+<td>50</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>about 8B</td>
+<td>34</td>
+<td>76*</td>
+</tr>
+<tr>
+<td>Gemma 4 E2B</td>
+<td>about 5B</td>
+<td>26</td>
+<td>53</td>
+</tr>
+</tbody>
+</table>
+<p>* The tool changes were developed on E4B's failures, so its score flatters it somewhat.</p>
+<p>The smallest model went from passing 5 of 11 early checks to 76 of 81, mostly through changes to the app's tools rather than to the model. Those changes also made the app easier for people: steps that ask for facts up front, accept ordinary words and say what comes next.</p>
+<div class="admonition tip">
+<p class="admonition-title">Which model to pick</p>
+<ul>
+<li><strong>Running whole pipelines unattended:</strong> Gemma 4 31B, on a cluster GPU (about 40 GB) or a large workstation.</li>
+<li><strong>On a laptop:</strong> Gemma 4 E4B handles status questions, uploads and single steps well. Check its work on long runs.</li>
+<li><strong>Steps that look at pictures</strong> (plot photos, checking markings) need a model that reads images. All the Gemma 4 models do.</li>
+</ul>
+</div>
+<p>We keep testing new open models as they appear. The full record of the rounds, what failed and what was changed is in the repository: <a href="https://github.com/GEMINI-Breeding/GEMINI-App/blob/main/agent/EVALUATION.md">agent/EVALUATION.md</a>.</p>
+<h2 id="using-gemi-from-another-assistant">Using GEMI from another assistant</h2>
+<p>The installed app includes <code>gemi-agent</code>, a program with every tool the built-in agent has. A coding assistant (Claude Code, Codex, Gemini CLI or any MCP client) can drive GEMI with its own model, so you don't have to set up a model in the app:</p>
+<pre><code class="language-bash">claude mcp add gemi -- /Applications/GEMI.app/Contents/MacOS/gemi-agent mcp
+</code></pre>
+<p>Then ask, for example: <em>"Use the gemi tools. Read the skill connect-hpc and set GEMI up on my cluster; my login is <code>ssh you@login.cluster.edu</code>."</em> The terminal and the app share their settings, so what one sets up appears in the other. For the program's location on Windows and Linux, see the <a href="https://github.com/GEMINI-Breeding/GEMINI-App/blob/main/docs/AGENT.md">agent guide</a>.</p>
+<h2 id="for-developers-how-it-is-built">For developers: how it is built</h2>
+<ul>
+<li><strong>Skills.</strong> The procedures the agent follows, one per stage (upload, aerial pipeline, ground pipeline, inference, analysis, genotyping, cluster), are plain Markdown in <a href="https://github.com/GEMINI-Breeding/GEMINI-App/tree/main/agent/skills"><code>agent/skills/</code></a>. Edit one to change how the agent does that stage.</li>
+<li><strong>Tools.</strong> One tool table (<code>agent/gemi_agent/tools.py</code>, <code>app_tools.py</code>) is served to the in-app agent, the terminal (<code>gemi-agent chat</code>) and MCP clients. Tools call the same REST API the app's pages use. A tool that deletes is marked so that every runner asks first.</li>
+<li><strong>Scoped tools.</strong> A run starts with a short list of core tools; reading a skill adds that stage's tools. Small models choose far better from 20 tools than from 60.</li>
+<li><strong>Guardrails.</strong> A policy file decides which calls are free, ask first or are refused. On a cluster, every action goes through a single gate script confined to GEMI's folder, with job-size limits and a log of every call.</li>
+<li><strong>Guided mode.</strong> Set <code>"harness": "guided"</code> in <code>agent/config.json</code>. Each part can be switched on its own (<code>harness_options</code>).</li>
+<li><strong>The checks.</strong> <code>agent/tests/model_eval.py</code> runs the scenarios above against the simulated app, for any OpenAI-compatible model server.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.integrate", "content.code.copy", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
