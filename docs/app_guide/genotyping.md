@@ -23,10 +23,12 @@ A **study** is one marker set, such as a SNP panel, linked to the experiments wh
 
 ## Run a GWAS
 
-**New GWAS** sets up a run:
+**New GWAS** sets up a run, starting from the phenotype:
 
-- **Source data**: the experiment, the trait dataset and the traits to test.
+- **Source data**: the experiment, the trait dataset and the traits to test, picked as in Analyze (grouped by source, one model per trait). Each trait shows how many genotyped lines it has. A trait never checked against field data asks first.
 - **Environment**: a site and a season. Each line's values are averaged over every site and season you include; one environment gives a cleaner test.
+- **Each line's value**: the mean or the median of its plots and dates. For a trait that changes through the season, test a curve trait instead (saved in *Analyze → Improve a trait → Season curve*: one value per plot, such as the peak or its timing), or pick one season and date.
+- With fewer than about 100 genotyped lines, the form and the result warn that the test has little power.
 - **Model**: a linear mixed model with a kinship matrix, plus principal components as covariates.
 - **QC thresholds**: minor allele frequency, missingness, and how replicates are combined.
 
@@ -36,7 +38,7 @@ A **study** is one marker set, such as a SNP panel, linked to the experiments wh
 
 The run page shows:
 
-- a **summary**: model, test, markers and samples before and after QC, principal components used, genomic inflation λ, and markers passing the Bonferroni, genome-wide and suggestive thresholds;
+- a **summary** in plain words (for example *no marker passes the strict threshold*, or *1 marker passes*, with the strongest one), then the model, test, markers and samples before and after QC, principal components used, genomic inflation λ (and whether it is inflated or deflated), and markers passing the Bonferroni, genome-wide and suggestive thresholds;
 - the **Manhattan and QQ plots**;
 - the **strongest markers**.
 

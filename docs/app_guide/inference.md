@@ -1,6 +1,8 @@
 # Inference & Training
 
-**Inference** runs a trained model over a run's plot images. Models can detect and count things (panicles, flowers, pods, seedlings), segment them, or classify plots. A model's per-plot counts are stored as traits and appear in Analyze like any other trait. The step is the last one of both pipelines. Open it with **Open Tool** (or **Re-open Tool**) on a run's *Inference* step.
+Inference runs a trained model over a run's plot images, in the **Models** step (called *Inference* before v0.1.2). Models can detect and count things (panicles, flowers, pods, seedlings), segment them, or classify plots. A model's per-plot counts are stored as traits and appear in Analyze like any other trait. The step is the last one of both pipelines. Open it with **Open Tool** (or **Re-open Tool**) on a run's *Models* step.
+
+The **Training** page in the sidebar holds the rest: the *Counting track* (checking detection models on your plots), *Plot classes* (labeling whole plots), and the *Library* of labels, models and their performance.
 
 Models can come from:
 
@@ -50,23 +52,25 @@ When no model counts what you need, or counts it badly in your conditions, label
 - **Start from a model's detections**: the model's boxes are a first draft. Correct them, adding what it missed and removing what it got wrong.
 - **Start blank**: draw the boxes by hand, or find objects from an example box or a description.
 
-Labelled images are kept as a **set**, one set per kind of object, shared across dates. **Train** fits a model on the set. Include labelled images from several dates, so the model sees different light and growth stages. When training finishes, the new model appears in the model list for every run.
+Labeled images are kept as a **set**, one set per kind of object, shared across dates. **Train** fits a model on the set. Include labeled images from several dates, so the model sees different light and growth stages. When training finishes, the new model appears in the model list for every run.
+
+Models get readable names (**Rename models**, beside the model picker); the stored trait names stay as they are.
 
 ## Check a model on your plots
 
-Before trusting a model's counts, check it against a few plots you have looked at yourself. **Training → Validate** does this for every model and every kind of object in an experiment.
+Before trusting a model's counts, check it against a few plots you have looked at yourself. **Training → Counting track** does this for every model and every kind of object in an experiment. (This checks a model against what you labeled in the images; to check a trait against what was measured in the field, see [Improve a trait](analyze.md#improve-a-trait).)
 
-![Training → Validate](img/inference/i-validate.webp)
+![Training → Counting track](img/inference/i-validate.webp)
 
 1. **Experiment.**
-2. **Each model's report card**, one row per kind of object (flower, pod…): on how many dates it was checked, how many of your objects it **found**, how many of its boxes were **false**, and the recommended route (see below).
-3. **The next plot to validate.**
-4. **One column per date.** Each cell says how many plots are validated on that date: **Prepare** makes a sample of plots with the model's boxes, **Validate** opens the next plot. In a plot, keep or reject each box, draw the ones the model missed, then **Plot validated**. Some dates are set aside as a **test set**: their plots are never trained on, so they can check any model fairly.
-5. **The model and the label set** for each object.
+2. **The counting track**: *Validate*, *Model health*, *Improve*, *Model check*, *Use*. A click goes to that part of the page.
+3. **One column per date.** Each cell says how many plots are validated on that date: **Prepare** makes a sample of plots with the model's boxes, **Validate** opens the next plot. In a plot, keep or reject each box, draw the ones the model missed, then **Plot validated**. Some dates are set aside as a **test set**: their plots are never trained on, so they can check any model fairly.
+4. **The model and the label set** for each object.
+5. **Model health**, one row per kind of object (flower, pod…): on how many dates it was checked, how many of your objects it **found**, how many of its boxes were **false**, the recommended route (see below), and the **next plot to validate**.
 
-Below the table are three tabs: the *Classifier loop*, *Compare models* and *How validating works*.
+Below it are three tabs: *3 · Improve (crop classifier)*, *4 · Model check (count error per date)* and *How validating works*.
 
-Each model gets a **report card** from the validated plots: how many of your objects it found, how many of its boxes were wrong, and whether its counts rank the test-set plots the way your counts do, date by date. The table recommends a route:
+Model health is each model's **report card** from the validated plots: how many of your objects it found, how many of its boxes were wrong, and whether its counts rank the test-set plots the way your counts do, date by date. The table recommends a route:
 
 | Route | When |
 |---|---|
@@ -74,9 +78,15 @@ Each model gets a **report card** from the validated plots: how many of your obj
 | **Add a crop classifier** | it finds the objects but also boxes look-alikes, or disagrees on some dates |
 | **Replace** | it finds under a tenth of the objects |
 
-**Compare models** opens each object's comparison: every model's count error on the validated plots it never trained on, the best threshold, and the error date by date.
+**Model check** compares every model for one kind of object on the validated plots it never trained on.
 
-![Compare models](img/inference/i-health.webp)
+![Model check](img/inference/i-health.webp)
+
+1. **4 · Model check (count error per date).**
+2. **One object** (flower, pod…): click it to open its comparison.
+3. **Count error and threshold**: each model's count error per plot on those fresh plots (with its 95 % range), the threshold that best matches your counts, and the bias.
+4. **Use it**: **Count with** that threshold (Analyze's counts use it after the next run), **Validate with this** model from now on, or **Run on** the validated plots the model has not run on yet.
+5. **Count error per date**: the same error, date by date, with count / hand count and the number of plots in brackets. Amber: too few plots on that date, so its threshold comes from the other dates.
 
 ## Classifier loop
 
@@ -84,7 +94,7 @@ When the report card says *Add a crop classifier*, the model's boxes are kept as
 
 ![The classifier loop](img/inference/i-loop.webp)
 
-1. **The tabs** below the validation table.
+1. **The tabs** below the model health table.
 2. **Pick the object.** The one the report card sends to a classifier is marked *recommended*.
 3. **Start from** your validated plots or from scratch, and the **goal**: filled in with the fewest answers that can settle (15 on each date and 100 in all, in whole pages). Type over it if you like. The first time, **Prepare all dates** reads every candidate box on every plot and date once (a few minutes per date on a graphics card).
 4. **Next page**, or **Save as model** once it has settled.
@@ -105,6 +115,19 @@ The loop is done when three things hold:
 **What it gives.** Each plot gets an **index**: the sum of the classifier's yes-probabilities over its boxes. It ranks plots within a date. On a date with test-set plots, a factor fitted to their hand counts turns the index into **counts**, shown with their typical error (± per plot). Other dates stay a relative index.
 
 In our cowpea flower test, 400 answers (13 minutes) ranked held-out plots as well as a classifier trained on 53 fully validated plots, and fixed late-season dates where the detector alone failed.
+
+## Plot classes
+
+Some traits are a property of the whole plot rather than a count: a growth stage, a disease or stress score, dry pods visible or not. **Training → Plot classes** labels them.
+
+![Training → Plot classes](img/inference/i-classes.webp)
+
+1. **Experiment** and a **set name** (a set with that name already in the experiment opens with its labels).
+2. **Classes**: name them, or start from a ready list (*Legume growth stage*, *Severity score (0–4)*, *Stress*).
+3. **Start labeling**: plot images one at a time; a number key picks the class and moves on, the arrows go back and forth, `S` skips.
+4. **Train a classifier** once each class has at least 10 plots: *Standard (YOLO11s-cls)*, *Fast*, *Larger*, or *For other images (ConvNeXt-T, slower)*, which carried over best to blurrier images from other flights. Pick a date it never sees to check it, or a random fifth of the plots.
+
+The classifier saves each class's score per plot as a trait, which can be followed through the season like any other.
 
 !!! tip "Compare plots within a date"
     Counts from images depend on the light and the growth stage: sunny dates often count fewer flowers than overcast ones. Compare plots within one date, and compare dates only where test-set plots calibrate them.

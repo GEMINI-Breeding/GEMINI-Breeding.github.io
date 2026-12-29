@@ -4,6 +4,7 @@ nav:
   - Start Guide:
       - Overview: start_guide/index.md
       - User Guide: start_guide/user_guide.md
+      - The GEMI Agent: start_guide/agent.md
       - Developer Guide: start_guide/developer_guide.md
   - App Guide:
       - Overview: app_guide/index.md

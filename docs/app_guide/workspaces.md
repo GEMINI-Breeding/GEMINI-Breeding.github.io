@@ -27,7 +27,7 @@ Open a workspace to see its runs: one row per date, one column per step.
 1. **New run**: pick an uploaded dataset to process.
 2. **Run across dates**: run the same steps on every date at once (see below).
 3. **Filter runs** by status or crop.
-4. **One column per step.** The header counts how many dates have that step done.
+4. **One column per step** (*Sync, Review, GCPs, Ortho, Bounds, Plot imgs, Traits, Models* for drone runs). The header counts how many runs have that step done.
 5. **Click any cell** to open that date at that step. A tick means done. *next* is what that date needs next.
 6. **Several runs on one date** (a field flown in parts, several treatments, or diurnal passes) fold into one row. Expand it for a row per run.
 7. **Add another pipeline**, for example a ground pipeline beside the aerial one.
@@ -36,12 +36,12 @@ Open a workspace to see its runs: one row per date, one column per step.
 
 ### Run across dates
 
-Starts the same steps on every date of the pipeline and skips dates where a step is already done. Tick the steps to run:
+Starts the same steps on every date of the pipeline and skips dates where a step is already done. It works for drone and ground pipelines. Tick the steps to run:
 
-- **Quick orthomosaic**: a fast map per flight, enough to place plot boundaries and pick raw frames.
+- **Quick orthomosaic** (drone): a fast map per flight, enough to place plot boundaries and pick raw frames.
 - **Plot images**: from the orthomosaic, or from the raw frames.
 - **Trait extraction.**
-- **Inference**, with one or more models per crop.
+- **Models**, with one or more models per crop.
 
 Under **Image source**, set the order in which each date's plot images are tried. The table at the bottom shows each date's progress.
 
@@ -64,10 +64,10 @@ A run page shows one step at a time.
     - The RGB camera builds the orthomosaic, the boundaries and the traits.
     - The other cameras' frames are matched to the RGB frames by capture time. They go into the plot images, and a thermal camera also gives each plot's canopy temperature. Nothing needs doing for that.
     - When the field was flown in parts (for example one flight per treatment), each camera's row lists those parts. An orthomosaic of another camera is optional, and can be built per part from here.
-3. **Pick a step.** Each step shows its status in the list.
-4. **The step bar**: one segment per step, coloured by status (done, to do, running, failed, skipped). Click a segment to open that step.
-5. **Next / previous step.** A step unlocks once what it needs is done. Hover a locked arrow to see what is left.
+3. **The steps, in three phases**: *Images in* (data sync, review images, ground control points; plot marking on ground runs), *Map and plots* (orthomosaic or stitching, plot boundaries, plot images) and *Traits* (trait extraction, models). Each step shows its status; click one to open it. Optional steps are marked *optional*.
+4. **The open step.** A finished step shows what it made: the orthomosaic's preview, the ground it covers and its resolution, the plots drawn over the map, how many images got a position.
+5. **Next: *step*** goes to the step to do next. A step unlocks once what it needs is done.
 
-**Go to the step to do next** jumps to the first step still to do. Any finished step can be re-run; the earlier result is kept as a version.
+Any finished step can be re-run; the earlier result is kept as a version.
 
 The steps of each pipeline are described in [Aerial Pipeline](aerial_pipeline.md) and [Ground Pipeline](ground_pipeline.md).

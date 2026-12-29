@@ -1,6 +1,6 @@
 # User Guide
 
-GEMI (short for GxExMINI) is a desktop app for Windows, macOS and Linux. It turns drone flights, rover runs and handheld photos into per-plot images and trait measurements, and analyses them alongside field designs, weather and genotype data. An optional AI agent can do the processing for you when you ask.
+GEMI (short for GxExMINI) is a desktop app for Windows, macOS and Linux. It turns drone flights, rover runs and handheld photos into per-plot images and trait measurements, and analyzes them alongside field designs, weather and genotype data. An optional AI agent can do the processing for you when you ask.
 
 ![From drone, rover and handheld images to plot images, traits and analysis, with the agent alongside](../assets/gemi-pipeline.png)
 
@@ -10,11 +10,20 @@ Each kind of image has its own path to plot images:
 - **Rover**: the log's GPS and frames, plots marked by hand or from the drone's plot boundaries, then plot images stitched with AgRowStitch or taken from the raw frames.
 - **Handheld**: photos with GPS (the camera's own, or a GPS log) go the rover's way. Photos without GPS are paired with the field design, one per plot or along a marked walk.
 
-The plot images then give traits (vegetation fraction, plant height, canopy temperature, and counts from detection models) for statistics, field maps and GWAS.
+The plot images then give traits (vegetation fraction, plant height, canopy temperature, counts from detection models, and class scores from plot classifiers) for statistics, field maps and GWAS. Image traits can be checked against your own field measurements, fitted as season curves, and compared across seasons, sites, crops and treatments.
+
+## New in v0.1.2
+
+- **Analyze** has three areas: *Explore* (as before), *Improve a trait* (check a trait against field measurements, save a calibrated copy, fit season curves) and *Compare plantings*.
+- **Field Measurements** is one upload for hand counts, yield and other field data: per column, analyze it, use it only to check image traits, or both.
+- **Weather** moved to *Files → View → Weather*, with growing degree days, planting dates per crop, and public daily weather for sites with no station.
+- **Process**: shorter step names, the steps grouped in three phases, three main orthomosaic presets, and ground runs marked and checked per date.
+- **Training**: a *Plot classes* labeler and classifier for whole-plot traits (growth stage, a score); *Validate* is now the *Counting track*.
+- **Settings**: move part of an experiment to another install as a bundle file.
 
 ## Install
 
-Download the installer for your system from the [releases page](https://github.com/GEMINI-Breeding/GEMINI-App/releases) and open GEMI.
+Download the installer for your system from the [releases page](https://github.com/GEMINI-Breeding/GEMINI-App/releases) and open GEMI. The current release is [v0.1.2](https://github.com/GEMINI-Breeding/GEMINI-App/releases/tag/v0.1.2). The app tells you when a newer release is out.
 
 If macOS says the app cannot be opened, allow it under *System Settings → Privacy & Security → Open Anyway*.
 
@@ -32,7 +41,7 @@ The heavy work (orthomosaics, stitching, models) runs in a **processing stack** 
 **On a cluster**, nothing has to be installed beforehand. Give the agent your SSH login command and it sets GEMI up there, asking before each step that changes something on the cluster. On Windows, GEMI first installs Git for Windows for your user (no administrator rights), for the ssh and bash the cluster tools use.
 
 - Every action on the cluster goes through one script, confined to GEMI's own folder, with job size limits and a log of every call.
-- Workers stop themselves when no job needs them, and start again when work arrives.
+- Workers stop themselves when no job needs them. The core starts them again when jobs are waiting, even with the app closed.
 - A core started on newer code updates its database by itself, after saving a copy.
 - A session can be shared with your group: members run their own workers on their own allocation, with a workers' login that changes at every start, never your own keys.
 
@@ -51,9 +60,9 @@ The app signs in by itself with its own stack's account. To require a login (a s
 
 Then follow the [App Guide](../app_guide/index.md) for each step. Every page also has its own **Help** and guided tour.
 
-## Using GEMI from a coding agent
+## The agent
 
-The installed app contains `gemi-agent`, with every tool the in-app agent has. A coding agent (Claude Code, Codex, Gemini CLI or any MCP client) can use it with its own model; see the [agent guide](https://github.com/GEMINI-Breeding/GEMINI-App/blob/main/docs/AGENT.md).
+What the agent can do for you, how it asks before acting, which model to choose, and how we tested small open models: see [The GEMI Agent](agent.md). It also explains how to drive GEMI from a coding assistant (Claude Code, Codex, Gemini CLI or any MCP client).
 
 ## Example data
 
